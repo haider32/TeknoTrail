@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeknoTrail - Never Compromise</title>
+    
+    <div id="preloader">
+  <div class="spinner"></div>
+</div>
+
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    
+    <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <!-- <a class="navbar-brand" href="assets/photo_2025-07-08_23-42-11.jpg">
+           <i class="fas fa-bolt"></i> TeknoTrail 
+        </a>-->
+        <a class="navbar-brand" href="#">
+  <img src="assets/Golden stage with lights zoom background - Made with PosterMyWall-Photoroom.png" alt="TeknoTrail Logo" class="navbar-logo">
+</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#hero"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#categories">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonials">Testimonials</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer">Contact</a>
+            </li>
+
+            <!-- <li class="nav-item position-relative" style="z-index: 1000;">
+  <form class="d-flex align-items-center" onsubmit="searchOnEnter(event)">
+    <input
+      id="productSearch"
+      class="form-control form-control-sm me-2"
+      type="search"
+      placeholder="Search products..."
+      autocomplete="off"
+      oninput="showSuggestions(this.value)"
+      style="width: 200px; border-radius: 20px;"
+    />
+    <ul id="searchSuggestions" class="suggestion-box"></ul>
+  </form>
+</li> -->
+<!-- wking -->
+<!-- <li class="nav-item position-relative" style="z-index: 1000;">
+  <form class="position-relative" onsubmit="searchOnEnter(event)">
+    <input
+      id="productSearch"
+      class="nav-search-input"
+      type="search"
+      placeholder="Search..."
+      autocomplete="off"
+      oninput="showSuggestions(this.value)"
+    />
+    <i class="fas fa-search search-icon"></i>
+    <ul id="searchSuggestions" class="suggestion-box"></ul>
+  </form>
+</li> -->
+
+
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-primary" href="#products">Shop Now</a>
+            </li>
+            <!-- <li class="nav-item position-relative">
+  <a href="javascript:void(0);" class="nav-link" onclick="openCartSidebar()" id="nav-cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count" class="cart-badge">0</span>
+  </a>
+</li> -->
+
+<li class="nav-item dropdown" id="cart-dropdown-wrapper">
+  <a href="#" class="nav-link" id="cartDropdownToggle" onclick="toggleCartDropdown(event)">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count" class="cart-badge">0</span>
+  </a>
+  <div class="dropdown-menu cart-dropdown-menu p-3" id="cartDropdown">
+    <h6 class="dropdown-header">Your Cart</h6>
+    <ul id="cart-items" class="list-unstyled mb-2"></ul>
+    <p id="cart-total" class="fw-bold text-end">Total: AED 0</p>
+    <a id="checkout-whatsapp" class="btn btn-success w-100" href="#" target="_blank">Checkout on WhatsApp</a>
+  </div>
+</li>
+
+<!-- <li class="nav-item">
+  <form class="d-flex align-items-center" role="search" onsubmit="return false;">
+    <input
+      id="productSearch"
+      class="form-control form-control-sm me-2"
+      type="search"
+      placeholder="Search products..."
+      aria-label="Search"
+      onkeyup="filterProducts()"
+      style="width: 200px; border-radius: 20px;"
+    />
+  </form>
+
+  
+</li> -->
+
+
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="hero">
+      <div class="container">
+        <!-- <h1 id="typed-headline"></h1> -->
+         <h1 id="typed-headline">
+  <span id="typed-text"></span><span class="cursor">|</span>
+</h1>
+
+        <p>
+          Unlock seamless connectivity with our handpicked networking products—built for speed, security, and performance.
+        </p>
+        <a href="#products" class="btn btn-primary btn-lg">Explore Products</a>
+      </div>
+    </section>
+
+   <!-- inside .product-card -->
+<!-- <span class="badge-sale">New</span> -->
+
+    <!-- <section id="products" class="section-padding"> 
+      <div class="container">
+        <h2 class="section-heading">Featured Products</h2>
+        <div class="row g-4">
+
+ <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+     
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+        </div>
+      </div>
+</section> -->
+
+
+
+    <!-- j -->
+    <section id="Firewall" class="section-padding"> 
+      <div class="container">
+        <h2 class="section-heading">Firewall</h2>
+        <div class="row g-4">
+  <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+     <!-- inside .product-card -->
+<!-- <span class="badge-sale">New</span> -->
+
+      <img
+        src="assets/1.jpg"
+        class="card-img-top"
+        alt="FortiGate 30G"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 30G</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 30G ',
+    'assets/1.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 30G', 99)">Add to Cart</button>
+
+
+      </div>
+    </div>
+  </div>
+
+    <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+
+      <img
+        src="assets/2.jpg"
+        class="card-img-top"
+        alt="Product2"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 50G</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 50G',
+    'assets/2.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 50G', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+
+      <img
+        src="assets/3.jpg"
+        class="card-img-top"
+        alt="FortiGate 40F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 40F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 40F',
+    'assets/3.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 40F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/4.jpg"
+        class="card-img-top"
+        alt="FortiGate 90G"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 90G</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 90G',
+    'assets/4.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 90G', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/5.jpg"
+        class="card-img-top"
+        alt="FortiGate 60F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 60F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 60F',
+    'assets/5.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 60F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/6.jpg"
+        class="card-img-top"
+        alt="FortiGate 90G"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 70G</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 90G',
+    'assets/6.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 90G', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/7.jpg"
+        class="card-img-top"
+        alt="FortiGate 80F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 80F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 80F',
+    'assets/7.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 80F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/8.jpg"
+        class="card-img-top"
+        alt="FortiGate 100F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 100F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 100F',
+    'assets/8.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 100F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+     <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/12.jpg"
+        class="card-img-top"
+        alt="FortiGate 40F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 70F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 70F',
+    'assets/12.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 70F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/10.jpg"
+        class="card-img-top"
+        alt="FortiGate 200F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 200F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 200F',
+    'assets/10.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 200F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+        <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/14.jpg"
+        class="card-img-top"
+        alt="FortiGate 120G"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 120G</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 120G',
+    'assets/14.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 120G', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/15.jpg"
+        class="card-img-top"
+        alt="FortiGate 101F"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiGate 101F</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiGate 101F',
+    'assets/15.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 101F', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div> 
+
+  <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/17.jpg"
+        class="card-img-top"
+        alt="FortiWifi FWF-40F-E"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiWifi FWF-40F-E</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiWifi FWF-40F-E',
+    'assets/18.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiWifi FWF-40F-E', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+
+<div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/18.jpg"
+        class="card-img-top"
+        alt="FortiWifi FWF-60F-E"
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title">FortiWifi FWF-60F-E</h5>
+          <p class="card-text">Optimized for high-speed data transmission.</p>
+          <p class="price">AED 99</p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    'FortiWifi FWF-60F-E',
+    'assets/18.jpg',
+    'Enterprise-grade Gigabit switch for high-speed data networks.',
+    'AED 99',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['Gigabit LAN Ports', 'Metal Housing', 'QoS Prioritization', 'Auto-MDI/MDIX']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('FortiWifi FWF-60F-E', 99)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+      
+
+</div>
+      </div>
+</section>
+
+<section id="products" class="section-padding"> 
+      <div class="container">
+        <h2 class="section-heading">Router</h2>
+        <div class="row g-4">
+
+ <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+        </div>
+      </div>
+</section>
+
+<section id="products" class="section-padding"> 
+      <div class="container">
+        <h2 class="section-heading">Switches</h2>
+        <div class="row g-4">
+         
+           <div class="col-lg-3 col-md-6 d-flex">
+  <div class="product-card w-100 animate-on-scroll">
+    <img
+      src="assets/Categories/3.JPG"
+      class="card-img-top"
+      alt="Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE"
+    />
+    <div class="card-body d-flex flex-column">
+      <div>
+        <h5 class="card-title">Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE</h5>
+        <p class="card-text">L2 Managed PoE Switch with 370W PoE power, 24 GE, 4 SFP+ ports, and smart fan control.</p>
+        <p class="price">AED 99</p>
+      </div>
+      <button
+        class="btn btn-secondary mt-auto"
+        onclick="showProductModal(
+          'Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE',
+          'assets/Categories/3.JPG',
+          'L2 Managed PoE Switch with 370W PoE. 24 GE ports, 4 SFP+ uplinks, console port, and smart fan control for high performance.',
+          'AED 99',
+          'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%203',
+          ['370W PoE Power Budget', '24 GE Ports + 4 SFP+', 'Smart Fan Control', 'Advanced VLANs, QoS, Port Security']
+        )"
+      >
+        View Details
+      </button>
+      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE', 99)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+
+   <div class="col-lg-3 col-md-6 d-flex">
+  <div class="product-card w-100 animate-on-scroll">
+    <img
+      src="assets/Categories/5.PNG"
+      class="card-img-top"
+      alt="Fortinet FortiSwitch 108F"
+    />
+    <div class="card-body d-flex flex-column">
+      <div>
+        <h5 class="card-title">Fortinet FortiSwitch 108F</h5>
+        <p class="card-text">
+          Layer 2 Managed Switch with 8x GE Ports, 2x SFP Ports & 1x RJ45. Fanless Design.
+        </p>
+        <p class="price">AED 00</p>
+      </div>
+      <button
+        class="btn btn-secondary mt-auto"
+        onclick="showProductModal(
+          'Fortinet FortiSwitch 108F',
+          'assets/Categories/5.PNG',
+          'Fortinet FortiSwitch 108F is a fanless Layer 2 switch offering 8 GE ports, 2 SFP ports, and 1 RJ45 for quiet, efficient performance in compact environments.',
+          'AED 00',
+          'https://wa.me/918726879756?text=I%20want%20to%20buy%20Fortinet%20FortiSwitch%20108F',
+          ['8x GE Ports', '2x SFP Ports', '1x RJ45 Port', 'Fanless Silent Operation']
+        )"
+      >
+        View Details
+      </button>
+      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch 108F', 0)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+
+   <div class="col-lg-3 col-md-6 d-flex">
+  <div class="product-card w-100 animate-on-scroll">
+    <img
+      src="assets/Categories/6.PNG"
+      class="card-img-top"
+      alt="Fortinet FortiSwitch-148F-FPOE"
+    />
+    <div class="card-body d-flex flex-column">
+      <div>
+        <h5 class="card-title">Fortinet FortiSwitch-148F-FPOE</h5>
+        <p class="card-text">
+          48x GE Ports, 4x SFP+ Ports, 1x RJ45 Console Port, 740W POE Output, Desktop, RJ45/SFP+ Interface
+        </p>
+        <p class="price">AED 00</p>
+      </div>
+      <button
+        class="btn btn-secondary mt-auto"
+        onclick="showProductModal(
+          'Fortinet FortiSwitch-148F-FPOE',
+          'assets/Categories/6.PNG',
+          'Fortinet FortiSwitch-148F-FPOE with 48 GE Ports, 4 SFP+ uplinks, RJ45 console, 740W PoE, and desktop RJ45/SFP+ interface for enterprise switching.',
+          'AED 00',
+          'https://wa.me/918726879756?text=I%20want%20to%20buy%20Fortinet%20FortiSwitch-148F-FPOE',
+          ['48x GE Ports', '4x SFP+ Ports', 'RJ45 Console Port', '740W POE Output', 'Desktop Form Factor']
+        )"
+      >
+        View Details
+      </button>
+      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch-148F-FPOE', 0)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+</section>
+
+<section id="products" class="section-padding"> 
+      <div class="container">
+        <h2 class="section-heading">Access Point</h2>
+        <div class="row g-4">
+           <div class="col-lg-3 col-md-6 d-flex">
+  <div class="product-card w-100 animate-on-scroll">
+    <img
+      src="assets/Categories/1.jpeg"
+      class="card-img-top"
+      alt="Fortinet FortiAP 231G FAP-231G-E"
+    />
+    <div class="card-body d-flex flex-column">
+      <div>
+        <h5 class="card-title">Fortinet FortiAP 231G FAP-231G-E</h5>
+        <p class="card-text">2×2 Wi-Fi 6E indoor access point with tri-radio and internal antenna.</p>
+        <p class="price">AED 99</p>
+      </div>
+      <button
+        class="btn btn-secondary mt-auto"
+        onclick="showProductModal(
+          'Fortinet FortiAP 231G FAP-231G-E',
+          'assets/Categories/1.jpeg',
+          '2×2 Wi-Fi 6E indoor AP with tri-radio, internal antenna, 1 x 2.5GE and 1 x GE RJ45 ports.',
+          'AED 99',
+          'https://wa.me/918726879756?text=I%20want%20to%20buy%20Fortinet%20FortiAP%20231G%20FAP-231G-E',
+          ['Tri Radio', 'Internal Antenna', '1 x 2.5GE Port', '1 x GE RJ45 Port']
+        )"
+      >
+        View Details
+      </button>
+      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiAP 231G FAP-231G-E', 99)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+  
+
+   <div class="col-lg-3 col-md-6 d-flex">
+  <div class="product-card w-100 animate-on-scroll">
+    <img
+      src="assets/Categories/4.PNG"
+      class="card-img-top"
+      alt="Fortinet FortiAP FAP-431G"
+    />
+    <div class="card-body d-flex flex-column">
+      <div>
+        <h5 class="card-title">Fortinet FortiAP FAP-431G</h5>
+        <p class="card-text">
+          4x4 Wi-Fi 6E, Indoor Access Point – Tri-Radio, Internal Antenna, 2 RJ45 5GE Ports
+        </p>
+        <p class="price">AED 00</p>
+      </div>
+      <button
+        class="btn btn-secondary mt-auto"
+        onclick="showProductModal(
+          'Fortinet FortiAP FAP-431G',
+          'assets/Categories/4.PNG',
+          'Fortinet FortiAP 431G with Wi-Fi 6E, tri-radio, internal antenna and dual 5GE ports – designed for high-performance indoor wireless connectivity.',
+          'AED 00',
+          'https://wa.me/918726879756?text=I%20want%20to%20buy%20Fortinet%20FortiAP%20FAP-431G',
+          ['Wi-Fi 6E Tri-Radio', 'Internal Antenna', '2x RJ45 5GE Ports', 'Indoor Wireless Access Point']
+        )"
+      >
+        View Details
+      </button>
+      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiAP FAP-431G', 0)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-lg-3 col-md-6 d-flex">
+    <div class="product-card w-100 animate-on-scroll">
+      <img
+        src="assets/"
+        class="card-img-top"
+        alt=""
+      />
+      <div class="card-body d-flex flex-column">
+        <div>
+          <h5 class="card-title"></h5>
+          <p class="card-text"></p>
+          <p class="price"></p>
+        </div>
+       <button
+  class="btn btn-secondary mt-auto"
+  onclick="showProductModal(
+    '',
+    'assets/',
+    '',
+    '',
+    'https://wa.me/918726879756?text=I%20want%20to%20buy%20Product%201',
+    ['']
+  )"
+>
+  View Details
+</button>
+<button class="btn btn-secondary mt-2" onclick="addToCart('', 0)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+        </div>
+      </div>
+</section>
+  
+
+    <!-- <section id="categories" class="section-padding">
+      <div class="container">
+        <h2 class="section-heading">Shop by Category</h2>
+        <div class="row g-4">
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+            <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-mobile-alt"></i>
+                <h5>Network Endpoints</h5>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+            <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-laptop"></i>
+                <h5>Network Clients</h5>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-headphones"></i>
+                <h5>VoIP & Comms</h5>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+            <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-stopwatch"></i>
+                <h5>IoT Devices</h5>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+            <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-keyboard"></i>
+                <h5>Network Peripherals</h5>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex">
+           <div class="category-card w-100 animate-on-scroll">
+
+              <a href="#">
+                <i class="fas fa-home"></i>
+                <h5>Smart Hubs</h5>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+  
+
+<section id="categories" class="section-padding">
+  <div class="container">
+    <h2 class="section-heading">Shop by Category</h2>
+    <div class="row g-4">
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#Firewall">
+            <i class="fas fa-shield-alt"></i>
+            <h5>Firewall</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-network-wired"></i>
+            <h5>Router</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-toggle-on"></i>
+            <h5>Switches</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-satellite-dish"></i>
+            <h5>Access Point</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-server"></i>
+            <h5>Server</h5>
+          </a>
+        </div>
+      </div>
+<div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-laptop"></i>
+            <h5>Workstation</h5>
+          </a>
+        </div>
+      </div>
+       <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-hdd"></i>
+            <h5>NAS Storage</h5>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-cogs"></i>
+            <h5>Accessories</h5>
+          </a>
+        </div>
+      </div>
+      
+
+      <!-- <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-server"></i>
+            <h5>Server</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-laptop"></i>
+            <h5>Workstation</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-hdd"></i>
+            <h5>NAS Storage</h5>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-6 d-flex">
+        <div class="category-card w-100 animate-on-scroll">
+          <a href="#">
+            <i class="fas fa-cloud"></i>
+            <h5>Accessories</h5>
+          </a>
+        </div>
+      </div> -->
+
+    </div>
+  </div>
+</section>
+
+
+
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img
+              src="assets/banner.jpg"
+              alt="About TeknoTrail"
+            />
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-heading text-start">About TeknoTrail</h2>
+            <style>
+              #about .section-heading::after {
+                left: 0;
+                transform: translateX(0);
+              }
+            </style>
+            <p>
+              TeknoTrail was founded with a passion for technology and a mission
+              to bring the latest electronic innovations directly to you. We
+              believe in quality, affordability, and exceptional customer
+              service.
+            </p>
+            <p>
+              Our curated selection features top brands and cutting-edge
+              gadgets, ensuring you always have access to the best tech on the
+              market. We're more than just a retailer; we're your trusted
+              partner in the world of electronics.
+            </p>
+            <!-- <a href="#" class="btn btn-primary mt-3">Learn More</a> -->
+          <!-- From Uiverse.io by Madflows --> 
+<button class="learn-more" onclick="window.location.href='#'">
+  Learn More
+</button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section-padding">
+      <div class="container">
+        <h2 class="section-heading">What Our Customers Say</h2>
+        <div class="testimonial-slider">
+          <div class="slider-content"></div>
+          <div class="slider-controls">
+            <button id="prevBtn" aria-label="Previous Testimonial">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="nextBtn" aria-label="Next Testimonial">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+            <h5 style="color: var(--primary-color)">
+              <i class="fas fa-bolt"></i> TeknoTrail
+            </h5>
+            <p>
+              Your one-stop shop for the latest electronics and gadgets. Quality
+              products, great prices.
+            </p>
+            <p>
+              <i class="fas fa-map-marker-alt me-2"></i>Bur Dubai
+            </p>
+            <p><i class="fas fa-phone me-2"></i>+971 234 567 890</p>
+            <p><i class="fas fa-envelope me-2"></i>support@TeknoTrail.com</p>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <h5>Categories</h5>
+            <ul>
+              <li><a href="#">Firewall</a></li>
+              <li><a href="#">Router</a></li>
+              <li><a href="#">Switches</a></li>
+              <li><a href="#">Access Point</a></li>
+              <li><a href="#">Server</a></li>
+              <li><a href="#">Workstation</a></li>
+              <li><a href="#">NAS Storage</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <h5>Follow Us</h5>
+            <div class="social-icons">
+              <a href="#" aria-label="Facebook"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="https://www.instagram.com/tekno_trail?igsh=MWp3djRlOG9sazIxMg%3D%3D&utm_source=qr" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" aria-label="Youtube"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <div class="mt-4">
+  <h5>Our Location</h5>
+  <div class="map-responsive">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.6613906095845!2d55.29441087538711!3d25.26377097767494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5caa3a6a2b71%3A0x1228dd5367e88563!2sBur%20Dubai%20-%20Dubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2sae!4v1720345456363!5m2!1sen!2sae"
+      width="100%"
+      height="250"
+      style="border:0; border-radius: 10px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+
+</div>
+
+            </div>
+          </div>
+          
+        </div>
+              
+        <div class="footer-bottom">
+          © <span id="currentYear"></span> TeknoTrail. All Rights Reserved.
+        </div>
+        
+      </div>
+    </footer>
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="script.js"></script>
+    
+<a href="https://wa.me/918726879756" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+ 
+<!-- Product Details Modal -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalProductName">Product Name</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-start">
+        <div class="row">
+          <div class="col-md-6 text-center">
+            <img id="modalProductImage" src="" class="img-fluid mb-3" style="max-height: 300px;" />
+          </div>
+          <div class="col-md-6">
+            <h5 id="modalProductName"></h5>
+            <p id="modalProductDesc"></p>
+            <ul id="modalProductSpecs" class="list-unstyled mb-3"></ul>
+            <p id="modalProductPrice" class="fw-bold"></p>
+            <p><i class="fas fa-truck"></i> Delivery in 1-3 days within UAE</p>
+            <p><i class="fas fa-shield-alt"></i> 1-Year Warranty Included</p>
+            <a id="modalBuyLink" href="#" class="btn btn-primary" target="_blank">Buy on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Mini Cart Icon -->
+<!-- <div id="cart-icon" onclick="openCartSidebar()">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="cart-count">0</span>
+</div> -->
+
+<!-- Cart Sidebar -->
+<!-- <div id="cart-sidebar">
+  <h5>Your Cart</h5>
+  <ul id="cart-items"></ul>
+  <p id="cart-total">Total: AED 0</p>
+  <a id="checkout-whatsapp" class="btn btn-primary w-100 mt-2" target="_blank">Checkout on WhatsApp</a>
+  <button onclick="closeCartSidebar()" class="btn btn-secondary w-100 mt-2">Close</button>
+</div> -->
+<!-- <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cartModalLabel">Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="cart-items" class="list-group mb-3"></ul>
+        <p id="cart-total" class="text-end fw-bold">Total: AED 0</p>
+        <a id="checkout-whatsapp" href="#" target="_blank" class="btn btn-success w-100">Checkout on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+  </body>
+</html>
