@@ -104,13 +104,15 @@ a:hover {
 }
 
 .navbar-logo {
-  /* height: 150px;  */
+
   object-fit: contain;
   position: absolute;
-  /* top: -40px;  */
+
   left: 10px;
-   height: 140px;       /* reduce from 150px */
+   height: 140px;      
   top: -40px; 
+  pointer-events: none;
+  z-index: 0;
 }
 
 
@@ -146,10 +148,31 @@ a:hover {
     z-index: 1030;
     padding: 5px 0;
 }
+.nav-search-input {
+  padding: 6px 30px 6px 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  width: 150px;
+  font-size: 14px;
+}
+
+ 
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: var(--accent-color);
+  color: black;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+}
 
 
 #hero {
-    background: url('assets/TT\ theme.png') no-repeat center center; /* Updated placeholder */
+    background: url('assets/TT\ theme.png') no-repeat center center;
     background-size: cover;
     color: var(--white-color);
     text-align: center;
@@ -287,8 +310,6 @@ a:hover {
     color: var(--primary-hover-color); 
 }
 
-
-/* About Section */
 #about {
      background-color: var(--white-color); 
     }
@@ -298,11 +319,9 @@ a:hover {
     height: auto;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
- /* About button uses primary style */
 
-/* Testimonials Section */
 #testimonials {
-    background-color: var(--testimonial-bg); /* Use light lavender background */
+    background-color: var(--testimonial-bg); 
 }
 
 .testimonial-slider {
@@ -439,7 +458,7 @@ footer .footer-bottom {
     font-size: 0.85rem;
 }
 
-/* Smooth Scroll */
+
 html {
     scroll-behavior: smooth;
 }
@@ -457,7 +476,7 @@ html {
   z-index: 1000;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   text-align: center;
-  line-height: 60px; /* Vertically center the icon */
+  line-height: 60px; 
   transition: transform 0.2s ease;
 }
 .whatsapp-float:hover {
@@ -508,22 +527,21 @@ html {
   100% { transform: scale(1); }
 }
 
-/* Hero animation */
+
 #hero .container {
   animation: fadeInUp 1s ease-in-out;
 }
 
-/* Navbar animation on load */
 .navbar {
   animation: slideInDown 0.8s ease-in-out;
 }
 
-/* Category card hover bounce */
+
 .category-card:hover {
   animation: bounceHover 0.4s ease-in-out;
 }
 
-/* Fade-in products & testimonials on scroll */
+
 .animate-on-scroll {
   opacity: 0;
   transform: translateY(40px);
@@ -736,7 +754,7 @@ button.learn-more:active::before {
 
 /* m */
 
-/* Force custom dropdown open/close */
+
 .cart-dropdown-menu {
   display: none;
   position: absolute;
@@ -926,20 +944,7 @@ button.learn-more:active::before {
   border-color: var(--primary-color);
 }
 
-.suggestion-box {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: white;
-  width: 100%;
-  list-style: none;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 5px 0;
-  max-height: 200px;
-  overflow-y: auto;
-  display: none;
-}
+ 
 
 .suggestion-box li {
   padding: 8px 15px;
@@ -970,13 +975,24 @@ button.learn-more:active::before {
   background: #f8f9fa;
   font-size: 0.85rem;
   transition: all 0.3s ease;
+  color: #333;
+}
+
+.nav-search-input:hover {
+  background: #f3f6fb;
 }
 
 .nav-search-input:focus {
   outline: none;
   border-color: var(--primary-color);
-  background: #fff;
+  background: #f3f6fb;
   box-shadow: 0 0 5px rgba(74, 20, 140, 0.2);
+  color: #333;
+}
+
+.nav-search-input::placeholder {
+  color: #666;
+  opacity: 1;
 }
 
 .search-icon {
@@ -989,7 +1005,7 @@ button.learn-more:active::before {
   pointer-events: none;
 }
 
-/* Adjust dropdown position */
+
 .suggestion-box {
   position: absolute;
   top: 120%;
@@ -1016,3 +1032,212 @@ button.learn-more:active::before {
   background-color: #f1f1f1;
 }
 
+
+.cart-dropdown-menu {
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border: none;
+}
+
+#cart-items li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#cart-items h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#cart-items p {
+  font-size: 0.85rem;
+  margin: 0;
+  color: #6c757d;
+}
+
+.qty-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.qty-btn:hover {
+  background-color: var(--primary-hover-color);
+}
+
+.remove-btn {
+  background-color: transparent;
+  border: none;
+  color: red;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+#cart-total {
+  font-size: 1.1rem;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+#checkout-whatsapp {
+  background-color: #25d366;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  width: 100%;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#checkout-whatsapp:hover {
+  background-color: #1ebe5d;
+}
+
+.btn-email {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  width: 100%;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-email:hover {
+  background-color: var(--primary-color);
+}
+
+.btn-email i {
+  font-size: 0.95rem;
+}
+
+/* Ensure text color never changes on hover/focus/active */
+.btn-email,
+.btn-email:hover,
+.btn-email:focus,
+.btn-email:active {
+  color: #fff !important;
+  text-decoration: none;
+}
+
+
+
+.custom-cod-modal {
+  max-width: 400px;
+  margin: auto;
+}
+
+.modern-cod-content {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.modern-cod-content .modal-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.modern-cod-content .form-control {
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.modern-cod-content .form-floating > label {
+  color: #888;
+}
+
+.modern-cod-content .btn-primary {
+  border-radius: 12px;
+  font-weight: 600;
+  background-color: var(--primary-color);
+  border: none;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.modern-cod-content .btn-primary:hover {
+  background-color: var(--primary-hover-color);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 576px) {
+  .navbar-logo {
+    height: 80px !important;
+    top: -10px !important;
+  }
+
+  .navbar-brand {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .nav-search-input {
+    width: 120px;
+    font-size: 13px;
+  }
+
+  #cartDropdownToggleMobile {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar .d-lg-none {
+    position: relative;
+    z-index: 2001;
+  }
+}
+
+ 
+
+.cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  z-index: 4000;
+}
+.cart-dropdown.show {
+  display: block;
+}
+
+/* Make cart items list scrollable inside the dropdown */
+#cartDropdown #cart-items {
+  max-height: 50vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+}

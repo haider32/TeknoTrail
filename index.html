@@ -4,10 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TeknoTrail - Never Compromise</title>
-    
-    <div id="preloader">
-  <div class="spinner"></div>
-</div>
 
 
     <link
@@ -34,126 +30,79 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div id="preloader">
+  <div class="spinner"></div>
+</div>
     
-    <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
-      <div class="container">
-        <!-- <a class="navbar-brand" href="assets/photo_2025-07-08_23-42-11.jpg">
-           <i class="fas fa-bolt"></i> TeknoTrail 
-        </a>-->
-        <a class="navbar-brand" href="#">
-  <img src="assets/Golden stage with lights zoom background - Made with PosterMyWall-Photoroom.png" alt="TeknoTrail Logo" class="navbar-logo">
-</a>
+   <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+  <div class="container position-relative">
+    <!-- Brand Logo -->
+    <a class="navbar-brand" href="#">
+      <img src="assets/Golden stage with lights zoom background - Made with PosterMyWall-Photoroom.png" alt="TeknoTrail Logo" class="navbar-logo">
+    </a>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#hero"
-                >Home</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#Firewall">Products</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#categories">Categories</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="#testimonials">Testimonials</a>
-            </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="#footer">Contact</a>
-            </li>
+    <!-- Mobile Cart + Search -->
+    <div class="d-flex d-lg-none align-items-center ms-auto gap-2">
+      <a href="#" class="nav-link position-relative" id="cartDropdownToggleMobile">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="mobile-cart-count" class="cart-badge">0</span>
+      </a>
+      <form class="position-relative" onsubmit="searchOnEnter(event)">
+        <input id="productSearchMobile" class="nav-search-input" type="search" placeholder="Search..." autocomplete="off" oninput="showSuggestions(this.value)" />
+        <i class="fas fa-search search-icon"></i>
+        <ul id="searchSuggestionsMobile" class="suggestion-box"></ul>
+      </form>
+    </div>
 
-            <li class="nav-item position-relative" style="z-index: 1000;">
-  <form class="d-flex align-items-center" onsubmit="searchOnEnter(event)">
-    <input
-      id="productSearch"
-      class="form-control form-control-sm me-2"
-      type="search"
-      placeholder="Search products..."
-      autocomplete="off"
-      oninput="showSuggestions(this.value)"
-      style="width: 200px; border-radius: 20px;"
-    />
-    <ul id="searchSuggestions" class="suggestion-box"></ul>
-  </form>
-</li>
-<!-- wking -->
-<!-- <li class="nav-item position-relative" style="z-index: 1000;">
-  <form class="position-relative" onsubmit="searchOnEnter(event)">
-    <input
-      id="productSearch"
-      class="nav-search-input"
-      type="search"
-      placeholder="Search..."
-      autocomplete="off"
-      oninput="showSuggestions(this.value)"
-    />
-    <i class="fas fa-search search-icon"></i>
-    <ul id="searchSuggestions" class="suggestion-box"></ul>
-  </form>
-</li> -->
+    <!-- Navbar Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Desktop Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Firewall">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+
+        <!-- Desktop Search -->
+        <li class="nav-item d-none d-lg-block position-relative">
+          <form class="position-relative" onsubmit="searchOnEnter(event)">
+            <input id="productSearch" class="nav-search-input" type="search" placeholder="Search..." autocomplete="off" oninput="showSuggestions(this.value)" />
+            <i class="fas fa-search search-icon"></i>
+            <ul id="searchSuggestions" class="suggestion-box"></ul>
+          </form>
+        </li>
+
+        <!-- Desktop Cart -->
+        <li class="nav-item dropdown d-none d-lg-block">
+          <a href="#" class="nav-link" id="cartDropdownToggle">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+        </li>
 
 
-            <li class="nav-item ms-lg-3">
-              <a class="btn btn-primary" href="#products">Shop Now</a>
-            </li>
-            <!-- <li class="nav-item position-relative">
-  <a href="javascript:void(0);" class="nav-link" onclick="openCartSidebar()" id="nav-cart">
-    <i class="fas fa-shopping-cart"></i>
-    <span id="cart-count" class="cart-badge">0</span>
-  </a>
-</li> -->
-
-<li class="nav-item dropdown" id="cart-dropdown-wrapper">
-  <a href="#" class="nav-link" id="cartDropdownToggle" onclick="toggleCartDropdown(event)">
-    <i class="fas fa-shopping-cart"></i>
-    <span id="cart-count" class="cart-badge">0</span>
-  </a>
-  <div class="dropdown-menu cart-dropdown-menu p-3" id="cartDropdown">
-    <h6 class="dropdown-header">Your Cart</h6>
-    <ul id="cart-items" class="list-unstyled mb-2"></ul>
-    <p id="cart-total" class="fw-bold text-end">Total: AED 0</p>
-    <a id="checkout-whatsapp" class="btn btn-success w-100" href="#" target="_blank">Checkout on WhatsApp</a>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-primary" href="#Firewall">Shop Now</a>
+        </li>
+      </ul>
+    </div>
   </div>
-</li>
+</nav>
 
-<!-- <li class="nav-item">
-  <form class="d-flex align-items-center" role="search" onsubmit="return false;">
-    <input
-      id="productSearch"
-      class="form-control form-control-sm me-2"
-      type="search"
-      placeholder="Search products..."
-      aria-label="Search"
-      onkeyup="filterProducts()"
-      style="width: 200px; border-radius: 20px;"
-    />
-  </form>
+<!-- Cart Dropdown (placed outside collapsed navbar for mobile) -->
+<div id="cartDropdown" class="cart-dropdown">
+  <ul id="cart-items"></ul>
+  <p id="cart-total">Total: AED 0</p>
+  <a id="checkout-whatsapp" class="btn btn-primary" href="#" target="_blank">Checkout via WhatsApp</a>
+  <button type="button" id="checkout-email" class="btn btn-email w-100 mt-2"><i class="fas fa-envelope me-2"></i>Checkout by Email</button>
+  <div id="cartError" class="alert alert-danger py-2 px-3 mt-2 d-none" role="alert">No products added.</div>
+</div>
 
-  
-</li> -->
-
-
-
-          </ul>
-        </div>
-      </div>
-    </nav>
 
     <section id="hero">
       <div class="container">
@@ -165,7 +114,7 @@
         <p>
           Unlock seamless connectivity with our handpicked networking products—built for speed, security, and performance.
         </p>
-        <a href="#products" class="btn btn-primary btn-lg">Explore Products</a>
+        <a href="#Firewall" class="btn btn-primary btn-lg">Explore Products</a>
       </div>
     </section>
 
@@ -197,17 +146,17 @@
       <div>
         <h5 class="card-title">FortiGate 30G</h5>
         <p class="card-text">Entry-level NGFW with SD-WAN, ideal for SOHO and small branches.</p>
-        <p class="price">AED 1,299</p>
+        <p class="price">AED 720</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
         'FortiGate 30G',
         'assets/1.jpg',
         'Entry-level Next-Gen Firewall with SD-WAN, application control, IPS, and advanced threat protection.',
-        'AED 1,299',
+        'AED 720',
         'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2030G',
         ['Firewall: 5 Gbps', 'Threat Protection: 950 Mbps', 'IPS: 1.4 Gbps', 'Interfaces: 5x GE RJ45']
       )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 30G', 1299)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 30G', 720)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -219,17 +168,17 @@
       <div>
         <h5 class="card-title">FortiGate 50G</h5>
         <p class="card-text">Compact next-gen firewall with SD-WAN, high security, ideal for SMBs.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 1185</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 50G',
           'assets/2.jpg',
           'FortiGate 50G offers advanced threat protection, SD-WAN, and secure networking for SMBs.',
-          'AED 99',
+          'AED 1185',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2050G',
           ['Next-Gen Firewall', 'SD-WAN Enabled', 'High Performance', 'Ideal for SMBs']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 50G', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick=" event.stopPropagation(); addToCart('FortiGate 50G', 1185)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -241,17 +190,17 @@
       <div>
         <h5 class="card-title">FortiGate 40F</h5>
         <p class="card-text">Compact firewall with advanced protection and SD-WAN, perfect for branches.</p>
-        <p class="price">AED 1,799</p>
+        <p class="price">AED 920</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
         'FortiGate 40F',
         'assets/2.jpg',
         'Secure SD-WAN appliance with enterprise-grade security, IPS, antivirus, and web filtering.',
-        'AED 1,799',
+        'AED 920',
         'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2040F',
         ['Firewall: 5 Gbps', 'Threat Protection: 600 Mbps', 'Interfaces: 5x GE RJ45', 'Compact Form Factor']
       )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 40F', 1799)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 40F', 920)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -263,17 +212,17 @@
       <div>
         <h5 class="card-title">FortiGate 90G</h5>
         <p class="card-text">High-performance firewall with advanced threat protection and integrated SD-WAN.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 4110</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 90G',
           'assets/4.jpg',
           'FortiGate 90G provides robust security with high throughput, SD-WAN, and flexible deployment options.',
-          'AED 99',
+          'AED 4110',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2090G',
           ['Next-Gen Firewall', 'Integrated SD-WAN', 'High Throughput', 'Flexible Deployment']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 90G', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 90G', 4110)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -285,17 +234,17 @@
       <div>
         <h5 class="card-title">FortiGate 60F</h5>
         <p class="card-text">Secure SD-WAN appliance for mid-size businesses and branch offices.</p>
-        <p class="price">AED 2,599</p>
+        <p class="price">AED 1290</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
         'FortiGate 60F',
         'assets/3.jpg',
         'High-performance firewall with 10x GE RJ45 ports, ideal for small and mid-size offices.',
-        'AED 2,599',
+        'AED 1290',
         'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2060F',
         ['Firewall: 10 Gbps', 'Threat Protection: 700 Mbps', 'Interfaces: 10x GE RJ45', 'Internal Storage: 128GB']
       )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 60F', 2599)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 60F', 1290)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -307,17 +256,17 @@
       <div>
         <h5 class="card-title">FortiGate 80F</h5>
         <p class="card-text">Compact high-performance firewall for SMBs and branches with SD-WAN.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 2890</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 80F',
           'assets/7.jpg',
           'FortiGate 80F delivers integrated security and SD-WAN in a compact form factor.',
-          'AED 99',
+          'AED 2890',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2080F',
           ['Next-Gen Firewall', 'Integrated SD-WAN', 'High Performance', 'Compact Design']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 80F', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 80F', 2890)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -329,17 +278,17 @@
       <div>
         <h5 class="card-title">FortiGate 100F</h5>
         <p class="card-text">Enterprise firewall for medium-large setups. High throughput and security.</p>
-        <p class="price">AED 5,499</p>
+        <p class="price">AED 4890</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
         'FortiGate 100F',
         'assets/4.jpg',
         'Enterprise NGFW with SSL inspection, threat protection, and 22 GE ports.',
-        'AED 5,499',
+        'AED 4890',
         'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%20100F',
         ['Firewall: 20 Gbps', 'Threat Protection: 1.5 Gbps', 'Interfaces: 18x GE RJ45, 4x SFP', 'High Availability Supported']
       )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 100F', 5499)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 100F', 4890)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -351,17 +300,17 @@
       <div>
         <h5 class="card-title">FortiGate 70F</h5>
         <p class="card-text">High-performance NGFW with threat protection and SD-WAN for branches.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 1710</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 70F',
           'assets/12.jpg',
           'FortiGate 70F offers fast, secure networking with firewall, SD-WAN, and easy management.',
-          'AED 99',
+          'AED 1710',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%2070F',
           ['Next-Gen Firewall', 'Integrated SD-WAN', 'High Throughput', 'Easy Management']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 70F', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 70F', 1710)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -373,17 +322,17 @@
       <div>
         <h5 class="card-title">FortiGate 200F</h5>
         <p class="card-text">Enterprise firewall designed for data centers with advanced security.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 11070</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 200F',
           'assets/10.jpg',
           'FortiGate 200F delivers high throughput with advanced threat protection, SSL inspection, and SD-WAN.',
-          'AED 99',
+          'AED 11070',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%20200F',
           ['Next-Gen Firewall', 'Advanced Threat Protection', 'SSL Inspection', 'Integrated SD-WAN']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 200F', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 200F', 11070)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -395,17 +344,17 @@
       <div>
         <h5 class="card-title">FortiGate 120G</h5>
         <p class="card-text">Powerful NGFW for medium to large enterprises with high throughput.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 5665</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 120G',
           'assets/14.jpg',
           'FortiGate 120G offers scalable security with SD-WAN, SSL inspection, and AI threat intelligence.',
-          'AED 99',
+          'AED 5665',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%20120G',
           ['Next-Gen Firewall', 'Integrated SD-WAN', 'Deep SSL Inspection', 'AI Threat Intelligence']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 120G', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 120G', 5665)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -417,17 +366,17 @@
       <div>
         <h5 class="card-title">FortiGate 101F</h5>
         <p class="card-text">Compact NGFW with high performance, threat protection, and integrated SD-WAN.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 5835</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiGate 101F',
           'assets/15.jpg',
           'FortiGate 101F provides enterprise-grade security with high throughput and easy management.',
-          'AED 99',
+          'AED 5835',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiGate%20101F',
           ['Next-Gen Firewall', 'Integrated SD-WAN', 'High Throughput', 'Flexible Deployment']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiGate 101F', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiGate 101F', 5835)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -439,17 +388,17 @@
       <div>
         <h5 class="card-title">FortiWifi FWF-40F-E</h5>
         <p class="card-text">Wireless firewall with Wi-Fi 6 and advanced threat protection for SMBs.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 26485</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiWifi FWF-40F-E',
           'assets/17.jpg',
           'FortiWifi FWF-40F-E offers Wi-Fi 6, next-gen firewall security, and centralized management.',
-          'AED 99',
+          'AED 26485',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiWifi%20FWF-40F-E',
           ['Wi-Fi 6 (802.11ax)', 'Next-Gen Firewall', 'Advanced Threat Protection', 'Centralized Management']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiWifi FWF-40F-E', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiWifi FWF-40F-E', 26485)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -461,17 +410,17 @@
       <div>
         <h5 class="card-title">FortiWifi FWF-60F-E</h5>
         <p class="card-text">Advanced wireless firewall with Wi-Fi 6 and built-in next-gen security.</p>
-        <p class="price">AED 99</p>
+        <p class="price">AED 15135</p>
       </div>
       <button class="btn btn-secondary mt-auto" onclick="showProductModal(
           'FortiWifi FWF-60F-E',
           'assets/18.jpg',
           'FortiWifi FWF-60F-E integrates Wi-Fi 6 with robust firewall protection and easy management.',
-          'AED 99',
+          'AED 15135',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20FortiWifi%20FWF-60F-E',
           ['Wi-Fi 6 (802.11ax)', 'Next-Gen Firewall', 'Robust Security', 'Centralized Management']
         )">View Details</button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('FortiWifi FWF-60F-E', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('FortiWifi FWF-60F-E', 15135)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -515,7 +464,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco ISR4321-SEC/K9 Router', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco ISR4321-SEC/K9 Router', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -558,7 +507,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE', 99)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Fortinet FortiSwitch 124F-FPOE FS-124F-FPOE', 99)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -593,7 +542,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch 108F', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Fortinet FortiSwitch 108F', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -627,7 +576,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Fortinet FortiSwitch-148F-FPOE', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Fortinet FortiSwitch-148F-FPOE', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -660,7 +609,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco CBS250-24P-4G Smart Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco CBS250-24P-4G Smart Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -693,7 +642,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco Catalyst 1300-24P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco Catalyst 1300-24P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -726,7 +675,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco Catalyst 1300-48P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco Catalyst 1300-48P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -759,7 +708,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco Catalyst 9200L-24P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco Catalyst 9200L-24P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -792,7 +741,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco Catalyst 9200L-48P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco Catalyst 9200L-48P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -825,7 +774,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco CBS350-24P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco CBS350-24P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -858,7 +807,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Cisco CBS350-48P-4G Switch', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Cisco CBS350-48P-4G Switch', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1035,7 +984,7 @@
         class="btn btn-secondary mt-auto"
         onclick="showProductModal(
           'HPE ProLiant DL380 G10 Rack Server',
-          'assets/Categories/15.PNG',
+          'assets/Categories/15.jpg',
           '2U Rack Server with Intel Xeon Silver 4210R 2.40 GHz, 32 GB RAM, Serial ATA/600, 12Gb/s SAS Controller, designed for reliable and scalable enterprise performance.',
           'AED 00',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20HPE%20ProLiant%20DL380%20G10%20Rack%20Server',
@@ -1044,7 +993,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('HPE ProLiant DL380 G10 Rack Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('HPE ProLiant DL380 G10 Rack Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1079,7 +1028,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('HPE ProLiant ML30 Gen11 Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('HPE ProLiant ML30 Gen11 Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1113,7 +1062,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('HPE ProLiant ML30 Gen10 Plus Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('HPE ProLiant ML30 Gen10 Plus Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1138,7 +1087,7 @@
         class="btn btn-secondary mt-auto"
         onclick="showProductModal(
           'Dell T150 Tower Server',
-          'assets/Categories/18.PNG',
+          'assets/Categories/18.jpg',
           'Dell T150 Tower Server with Intel Xeon E-2314, 4x 3.5-inch drive bays, 8GB RAM, 1TB HDD (Embedded SATA), and 3-year Basic NBD warranty.',
           'AED 00',
           'https://wa.me/918726879756?text=I%20want%20to%20buy%20Dell%20T150%20Tower%20Server',
@@ -1147,7 +1096,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Dell T150 Tower Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Dell T150 Tower Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1181,7 +1130,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Dell PowerEdge R750 Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Dell PowerEdge R750 Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1215,7 +1164,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Lenovo ThinkSystem SR650 Server', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Lenovo ThinkSystem SR650 Server', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1278,7 +1227,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Synology DS425+ NAS Server Bundle', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Synology DS425+ NAS Server Bundle', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1312,7 +1261,7 @@
       >
         View Details
       </button>
-      <button class="btn btn-secondary mt-2" onclick="addToCart('Synology DiskStation DS224+', 0)">Add to Cart</button>
+      <button class="btn btn-secondary mt-2" onclick="event.stopPropagation(); addToCart('Synology DiskStation DS224+', 0)">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -1527,7 +1476,7 @@
               <i class="fas fa-map-marker-alt me-2"></i>Bur Dubai
             </p>
             <p><i class="fas fa-phone me-2"></i>+971 234 567 890</p>
-            <p><i class="fas fa-envelope me-2"></i>support@TeknoTrail.com</p>
+            <p><i class="fas fa-envelope me-2"></i>sales@teknotrail.com</p>
           </div>
 
           <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
@@ -1546,14 +1495,14 @@
           <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
             <h5>Categories</h5>
             <ul>
-              <li><a href="#">Firewall</a></li>
-              <li><a href="#">Router</a></li>
-              <li><a href="#">Switches</a></li>
-              <li><a href="#">Access Point</a></li>
-              <li><a href="#">Server</a></li>
-              <li><a href="#">Workstation</a></li>
-              <li><a href="#">NAS Storage</a></li>
-              <li><a href="#">Accessories</a></li>
+              <li><a href="#Firewall">Firewall</a></li>
+              <li><a href="#Router">Router</a></li>
+              <li><a href="#Switches">Switches</a></li>
+              <li><a href="#Access">Access Point</a></li>
+              <li><a href="#Servers">Server</a></li>
+              <li><a href="#Workstation">Workstation</a></li>
+              <li><a href="#NAS">NAS Storage</a></li>
+              <li><a href="#Accessories">Accessories</a></li>
             </ul>
           </div>
 
@@ -1670,7 +1619,110 @@
     </div>
   </div>
 </div> -->
+<!-- <div class="modal fade" id="codModal" tabindex="-1" aria-labelledby="codModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title" id="codModalLabel">Cash on Delivery - Enter Your Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="codForm" onsubmit="submitCOD(event)">
+          <div class="mb-3">
+            <label for="codName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="codName" required>
+          </div>
+          <div class="mb-3">
+            <label for="codPhone" class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="codPhone" required>
+          </div>
+          <div class="mb-3">
+            <label for="codAddress" class="form-label">Shipping Address</label>
+            <textarea class="form-control" id="codAddress" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- COD Email Modal -->
+<!-- <div class="modal fade" id="codModal" tabindex="-1" aria-labelledby="codModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm custom-cod-modal shadow-lg">
 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cash on Delivery Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="codForm">
+          <div class="mb-3">
+            <label for="codName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="codName" required />
+          </div>
+          <div class="mb-3">
+            <label for="codEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="codEmail" required />
+          </div>
+          <div class="mb-3">
+            <label for="codPhone" class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="codPhone" required />
+          </div>
+          <div class="mb-3">
+            <label for="codAddress" class="form-label">Shipping Address</label>
+            <textarea class="form-control" id="codAddress" rows="3" required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-primary" onclick="submitCODOrder()">
+          Submit Order
+        </button>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- Modern Cash on Delivery Modal -->
+<div class="modal fade" id="codModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-cod-modal">
+    <div class="modal-content modern-cod-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Cash on Delivery</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="codForm">
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" id="codName" placeholder="John Doe" required />
+    <label for="codName">Full Name</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="codEmail" placeholder="name@example.com" required />
+    <label for="codEmail">Email address</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="tel" class="form-control" id="codPhone" placeholder="05xxxxxxxx" required />
+    <label for="codPhone">Phone number</label>
+  </div>
+  <div class="form-floating mb-3">
+    <textarea class="form-control" id="codAddress" placeholder="Complete address..." style="height: 100px" required></textarea>
+    <label for="codAddress">Delivery Address</label>
+  </div>
+</form>
 
-  </body>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary w-100" onclick="submitCODOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+  
+</body>
 </html>

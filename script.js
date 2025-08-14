@@ -2,16 +2,21 @@
 const navbar = document.getElementById('navbar');
 
 if (navbar) {
-  const stickyOffset = navbar.offsetTop + 100; 
-
-  function handleScroll() {
-    if (window.pageYOffset > stickyOffset) {
-      navbar.classList.add('sticky');
-    } else {
-      navbar.classList.remove('sticky');
-    }
+  const stickyOffset = navbar.offsetTop + 100;
+  let stickyScheduled = false;
+  function handleStickyNavbar() {
+    if (stickyScheduled) return;
+    stickyScheduled = true;
+    requestAnimationFrame(() => {
+      if (window.pageYOffset > stickyOffset) {
+        navbar.classList.add('sticky');
+      } else {
+        navbar.classList.remove('sticky');
+      }
+      stickyScheduled = false;
+    });
   }
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleStickyNavbar, { passive: true });
 }
 
 const testimonials = [
@@ -156,7 +161,7 @@ function changeNavOnScroll() {
     if (homeLink) homeLink.classList.add('active');
   }
 }
-window.addEventListener('scroll', changeNavOnScroll);
+window.addEventListener('scroll', changeNavOnScroll, { passive: true });
 changeNavOnScroll();
 
  function showProductModal(name, img, desc, price, buyLink, specs = []) {
@@ -180,21 +185,25 @@ changeNavOnScroll();
 }
 
 const animatedElements = document.querySelectorAll('.animate-on-scroll');
-
+let animRafScheduled = false;
 function handleScrollAnimation() {
-  const triggerBottom = window.innerHeight * 0.85;
-
-  animatedElements.forEach((el) => {
-    const boxTop = el.getBoundingClientRect().top;
-    if (boxTop < triggerBottom) {
-      el.classList.add('visible');
-    } else {
-      el.classList.remove('visible');
-    }
+  if (animRafScheduled) return;
+  animRafScheduled = true;
+  requestAnimationFrame(() => {
+    const triggerBottom = window.innerHeight * 0.85;
+    animatedElements.forEach((el) => {
+      const boxTop = el.getBoundingClientRect().top;
+      if (boxTop < triggerBottom) {
+        el.classList.add('visible');
+      } else {
+        el.classList.remove('visible');
+      }
+    });
+    animRafScheduled = false;
   });
 }
 
-window.addEventListener('scroll', handleScrollAnimation);
+window.addEventListener('scroll', handleScrollAnimation, { passive: true });
 window.addEventListener('load', handleScrollAnimation);
 
 
@@ -208,7 +217,6 @@ function addToCart(name, price) {
     cart.push({ name, price, qty: 1 });
   }
   updateCartDisplay();
-  openCartSidebar();
 }
 
 function removeFromCart(name) {
@@ -237,8 +245,11 @@ function decreaseQty(name) {
 function updateCartDisplay() {
   const cartItems = document.getElementById("cart-items");
   const cartCount = document.getElementById("cart-count");
+  const mobileCartCount = document.getElementById("mobile-cart-count");
   const cartTotal = document.getElementById("cart-total");
   const checkoutLink = document.getElementById("checkout-whatsapp");
+  const checkoutEmailBtn = document.getElementById("checkout-email");
+  const cartError = document.getElementById("cartError");
 
   cartItems.innerHTML = '';
   let total = 0;
@@ -249,31 +260,95 @@ function updateCartDisplay() {
     total += item.price * item.qty;
     count += item.qty;
 
-   const li = document.createElement("li");
-li.innerHTML = `
-  <div class="d-flex justify-content-between align-items-center">
-    <div>
-      <h6 class="mb-1">${item.name}</h6>
-      <p class="mb-1 small text-muted">AED ${item.price} x ${item.qty} = <strong>AED ${item.price * item.qty}</strong></p>
-    </div>
-    <div class="d-flex align-items-center gap-1">
-      <button class="qty-btn" onclick="event.stopPropagation(); decreaseQty('${item.name}')">−</button>
-      <span class="mx-1">${item.qty}</span>
-      <button class="qty-btn" onclick="event.stopPropagation(); increaseQty('${item.name}')">+</button>
-      <button class="remove-btn" onclick="event.stopPropagation(); removeFromCart('${item.name}')">&times;</button>
-    </div>
-  </div>
-`;
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="mb-1">${item.name}</h6>
+          <p class="mb-1 small text-muted">AED ${item.price} x ${item.qty} = <strong>AED ${item.price * item.qty}</strong></p>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+          <button class="qty-btn" onclick="event.stopPropagation(); decreaseQty('${item.name}')">−</button>
+          <span class="mx-1">${item.qty}</span>
+          <button class="qty-btn" onclick="event.stopPropagation(); increaseQty('${item.name}')">+</button>
+          <button class="remove-btn" onclick="event.stopPropagation(); removeFromCart('${item.name}')">&times;</button>
+        </div>
+      </div>
+    `;
 
     cartItems.appendChild(li);
-
     message += `• ${item.name} (x${item.qty}) - AED ${item.price * item.qty}%0A`;
   });
 
   cartCount.textContent = count;
+  if (mobileCartCount) mobileCartCount.textContent = count;
+
   cartTotal.textContent = `Total: AED ${total}`;
   checkoutLink.href = `https://wa.me/918726879756?text=${message}Total: AED ${total}`;
+
+  const hasItems = count > 0;
+  if (checkoutLink) {
+    checkoutLink.classList.toggle("disabled", !hasItems);
+    checkoutLink.style.pointerEvents = hasItems ? "auto" : "none";
+    checkoutLink.style.opacity = hasItems ? "1" : "0.6";
+  }
+  if (checkoutEmailBtn) {
+    checkoutEmailBtn.classList.toggle("disabled", !hasItems);
+    checkoutEmailBtn.style.pointerEvents = hasItems ? "auto" : "none";
+    checkoutEmailBtn.style.opacity = hasItems ? "1" : "0.6";
+  }
+  if (cartError) {
+    cartError.classList.add("d-none");
+  }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const whatsappBtn = document.getElementById('checkout-whatsapp');
+  const emailBtn = document.getElementById('checkout-email');
+  const cartError = document.getElementById('cartError');
+
+  function showCartErrorIfEmpty(e) {
+    const totalCount = document.getElementById('cart-count');
+    const count = parseInt(totalCount?.textContent || '0', 10);
+    if (count <= 0) {
+      e.preventDefault();
+      if (cartError) {
+        cartError.textContent = 'No products added.';
+        cartError.classList.remove('d-none');
+      } else {
+        alert('No products added.');
+      }
+    }
+  }
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', showCartErrorIfEmpty);
+  }
+  if (emailBtn) {
+    emailBtn.addEventListener('click', showCartErrorIfEmpty);
+    emailBtn.addEventListener('click', (e) => {
+      const totalCount = document.getElementById('cart-count');
+      const count = parseInt(totalCount?.textContent || '0', 10);
+      if (count > 0) {
+        showCODModal();
+      }
+    });
+  }
+});
+
+// disable checkout when items are 0
+// if (count === 0) {
+//   checkoutLink.href = "#";
+//   checkoutLink.classList.add("disabled");
+//   checkoutLink.style.pointerEvents = "none";
+//   checkoutLink.style.opacity = "0.5";
+// } else {
+//   checkoutLink.href = `https://wa.me/918726879756?text=${message}Total: AED ${total}`;
+//   checkoutLink.classList.remove("disabled");
+//   checkoutLink.style.pointerEvents = "auto";
+//   checkoutLink.style.opacity = "1";
+// }
+
 
 
 // function openCartSidebar() {
@@ -290,33 +365,97 @@ li.innerHTML = `
 //     dropdown.classList.remove("show");
 //   }
 // });
-function toggleCartDropdown(event) {
-  event.preventDefault(); // prevent link from jumping
+function positionCartDropdown(anchorEl) {
   const dropdown = document.getElementById("cartDropdown");
+  if (!dropdown || !anchorEl) return;
+
+  const rect = anchorEl.getBoundingClientRect();
+
+  dropdown.style.position = "fixed";
+  dropdown.style.top = `${rect.bottom + 8}px`;
+  dropdown.style.left = "auto";
+  dropdown.style.right = "auto";
+
+  const dropdownWidth = Math.min(300, window.innerWidth - 16);
+  let left = rect.right - dropdownWidth;
+  if (left < 8) left = 8;
+  dropdown.style.transform = "none";
+  dropdown.style.width = `${dropdownWidth}px`;
+  dropdown.style.left = `${left}px`;
+}
+
+function toggleCartDropdown(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  const dropdown = document.getElementById("cartDropdown");
+  if (!dropdown) return;
+
+  const anchor = (event && event.currentTarget) || document.getElementById("cartDropdownToggle") || document.getElementById("cartDropdownToggleMobile");
+  positionCartDropdown(anchor);
   dropdown.classList.toggle("show");
 }
+
+// Close cart if clicking outside
 document.addEventListener("click", function (event) {
-  const toggle = document.getElementById("cartDropdownToggle");
-  const dropdown = document.getElementById("cartDropdown");
+  const dropdownDesktop = document.getElementById("cartDropdown");
+  const dropdownMobile = document.getElementById("cartDropdownMobile");
+  const desktopToggle = document.getElementById("cartDropdownToggle");
+  const mobileToggle = document.getElementById("cartDropdownToggleMobile");
 
-  const isInsideCartDropdown = dropdown.contains(event.target);
-  const isCartToggle = toggle.contains(event.target);
+  const clickedInsideCart =
+    (dropdownDesktop && dropdownDesktop.contains(event.target)) ||
+    (dropdownMobile && dropdownMobile.contains(event.target));
 
-  if (!isInsideCartDropdown && !isCartToggle) {
-    dropdown.classList.remove("show");
+  const clickedToggle =
+    (desktopToggle && desktopToggle.contains(event.target)) ||
+    (mobileToggle && mobileToggle.contains(event.target));
+
+  if (!clickedInsideCart && !clickedToggle) {
+    dropdownDesktop && dropdownDesktop.classList.remove("show");
+    dropdownMobile && dropdownMobile.classList.remove("show");
   }
+});
+
+// Attach event listeners for both icons
+// Attach event listeners for both icons
+document.addEventListener("DOMContentLoaded", function () {
+  const mobileCartIcon = document.getElementById("cartDropdownToggleMobile");
+  const desktopCartToggle = document.getElementById("cartDropdownToggle");
+  [mobileCartIcon, desktopCartToggle].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("click", toggleCartDropdown);
+    el.addEventListener("touchstart", toggleCartDropdown);
+  });
+  window.addEventListener("resize", () => {
+    const dropdown = document.getElementById("cartDropdown");
+    if (dropdown && dropdown.classList.contains("show")) {
+      const anchor = document.getElementById("cartDropdownToggle") || document.getElementById("cartDropdownToggleMobile");
+      positionCartDropdown(anchor);
+    }
+  });
 });
 
 
 
-// function closeCartSidebar() {
-//   document.getElementById("cart-sidebar").classList.remove("open");
-// }
+
+
+
 
 
 window.addEventListener("load", () => {
   document.getElementById("preloader").style.display = "none";
 });
+
+function openCartSidebar() {
+  const dropdown = document.getElementById("cartDropdown");
+  if (!dropdown) return;
+  const anchor = document.getElementById("cartDropdownToggleMobile") || document.getElementById("cartDropdownToggle");
+  positionCartDropdown(anchor);
+  dropdown.classList.add("show");
+}
 
 // const phrases = [
 
@@ -362,29 +501,32 @@ const phrases = [
   "Stronger Security.",
   "Seamless Connectivity."
 ];
-let i = 0, j = 0, currentPhrase = "", isDeleting = false;
-const el = document.getElementById("typed-text");
+let phraseIndex = 0;
+let charIndex = 0;
+let currentPhraseText = "";
+let isDeleting = false;
+const typedTextElement = document.getElementById("typed-text");
 
 function type() {
-  const fullPhrase = phrases[i];
+  const fullPhrase = phrases[phraseIndex];
 
-  if (!isDeleting && j <= fullPhrase.length) {
-    currentPhrase = fullPhrase.substring(0, j++);
-  } else if (isDeleting && j >= 0) {
-    currentPhrase = fullPhrase.substring(0, j--);
+  if (!isDeleting && charIndex <= fullPhrase.length) {
+    currentPhraseText = fullPhrase.substring(0, charIndex++);
+  } else if (isDeleting && charIndex >= 0) {
+    currentPhraseText = fullPhrase.substring(0, charIndex--);
   }
 
-  el.textContent = currentPhrase;
+  typedTextElement.textContent = currentPhraseText;
 
-  if (!isDeleting && j === fullPhrase.length + 1) {
+  if (!isDeleting && charIndex === fullPhrase.length + 1) {
     isDeleting = true;
     setTimeout(type, 1500); // Pause before deleting
     return;
   }
 
-  if (isDeleting && j === -1) {
+  if (isDeleting && charIndex === -1) {
     isDeleting = false;
-    i = (i + 1) % phrases.length;
+    phraseIndex = (phraseIndex + 1) % phrases.length;
     setTimeout(type, 500);
     return;
   }
@@ -395,28 +537,12 @@ function type() {
 type();
 
 
-// function filterProducts() {
-//   const input = document.getElementById("productSearch");
-//   const filter = input.value.toLowerCase();
-
-//   const productWrappers = document.querySelectorAll(".product-card");
-
-//   productWrappers.forEach((card) => {
-//     const title = card.querySelector(".card-title")?.textContent.toLowerCase() || "";
-//     const desc = card.querySelector(".card-text")?.textContent.toLowerCase() || "";
-
-//     const matches = title.includes(filter) || desc.includes(filter);
-
-//     // Show/hide the .col-* container (the parent of .product-card)
-//     const col = card.closest(".col-lg-3, .col-md-6, .col-6"); 
-//     if (col) {
-//       col.style.display = matches ? "" : "none";
-//     }
-//   });
-// }
-
 function showSuggestions(query) {
-  const suggestionsBox = document.getElementById("searchSuggestions");
+  const isMobileSearch = document.activeElement && document.activeElement.id === 'productSearchMobile';
+  const suggestionsBox = isMobileSearch
+    ? document.getElementById("searchSuggestionsMobile")
+    : document.getElementById("searchSuggestions");
+
   suggestionsBox.innerHTML = "";
   const input = query.trim().toLowerCase();
 
@@ -428,7 +554,7 @@ function showSuggestions(query) {
   const productCards = document.querySelectorAll(".product-card");
   let hasMatch = false;
 
-  productCards.forEach(card => {
+  productCards.forEach((card) => {
     const name = card.querySelector(".card-title")?.textContent.toLowerCase() || "";
     const category = card.closest("section")?.querySelector("h2")?.textContent.toLowerCase() || "";
 
@@ -436,7 +562,8 @@ function showSuggestions(query) {
       const li = document.createElement("li");
       li.textContent = name;
       li.onclick = () => {
-        document.getElementById("productSearch").value = name;
+        const inputBox = document.getElementById("productSearch") || document.getElementById("productSearchMobile");
+        inputBox.value = name;
         suggestionsBox.style.display = "none";
         filterProducts();
       };
@@ -455,10 +582,14 @@ function showSuggestions(query) {
   suggestionsBox.style.display = "block";
 }
 
+
 function searchOnEnter(event) {
   event.preventDefault();
   filterProducts();
-  document.getElementById("searchSuggestions").style.display = "none";
+  const ss = document.getElementById("searchSuggestions");
+  const ssm = document.getElementById("searchSuggestionsMobile");
+  if (ss) ss.style.display = "none";
+  if (ssm) ssm.style.display = "none";
 }
 function filterProducts() {
   const input = document.getElementById("productSearch");
@@ -509,3 +640,88 @@ function filterProducts() {
     }, 2000);
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const productCards = document.querySelectorAll('.product-card');
+
+  productCards.forEach(card => {
+    const viewButton = card.querySelector('button[onclick^="showProductModal"]');
+
+    if (viewButton) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        // Avoid double-trigger when clicking on interactive children
+        const target = e.target;
+        if (target && (target.tagName === 'BUTTON' || target.closest('button'))) return;
+        viewButton.click();
+      });
+    }
+  });
+});
+
+
+// function showCODModal() {
+//   const codModal = new bootstrap.Modal(document.getElementById("codModal"));
+//   codModal.show();
+// }
+
+// function submitCOD(event) {
+//   event.preventDefault();
+
+//   const name = document.getElementById("codName").value.trim();
+//   const phone = document.getElementById("codPhone").value.trim();
+//   const address = document.getElementById("codAddress").value.trim();
+
+//   if (!name || !phone || !address) {
+//     alert("Please fill in all fields.");
+//     return;
+//   }
+
+//   let message = `Cash on Delivery Order:%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}%0A%0A*Order Details:*%0A`;
+
+//   let total = 0;
+//   cart.forEach(item => {
+//     total += item.price * item.qty;
+//     message += `• ${item.name} (x${item.qty}) - AED ${item.price * item.qty}%0A`;
+//   });
+
+//   message += `%0A*Total Amount:* AED ${total}`;
+
+//   const whatsappLink = `https://wa.me/918726879756?text=${message}`;
+//   window.open(whatsappLink, "_blank");
+// }
+function showCODModal() {
+  const modal = new bootstrap.Modal(document.getElementById('codModal'));
+  modal.show();
+}
+
+function submitCODOrder() {
+  const name = document.getElementById('codName').value.trim();
+  const email = document.getElementById('codEmail').value.trim();
+  const phone = document.getElementById('codPhone').value.trim();
+  const address = document.getElementById('codAddress').value.trim();
+
+  if (!name || !email || !phone || !address) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  let orderDetails = "Cash on Delivery Order:%0A";
+  let total = 0;
+
+  cart.forEach(item => {
+    orderDetails += `• ${item.name} (x${item.qty}) - AED ${item.price * item.qty}%0A`;
+    total += item.price * item.qty;
+  });
+
+  orderDetails += `%0ATotal: AED ${total}`;
+  orderDetails += `%0A%0ACustomer Info:%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AAddress: ${address}`;
+
+  const mailtoLink = `mailto:sales@teknotrail.com?subject=COD Order from ${name}&body=${orderDetails}`;
+  window.location.href = mailtoLink;
+
+  const modal = bootstrap.Modal.getInstance(document.getElementById('codModal'));
+  modal.hide();
+}
+
+
